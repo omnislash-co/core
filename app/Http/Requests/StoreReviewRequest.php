@@ -27,9 +27,9 @@ class StoreReviewRequest extends FormRequest
             'platform' => [
                 'required',
                 'numeric',
-                // Rule::unique('reviews', 'platform_id')
-                //     ->where('game_id', $this->gameId)
-                //     ->where('user_id', auth()->user()->id)->ignore($this)
+                Rule::unique('reviews', 'platform_id')
+                    ->where('game_id', request()->game)
+                    ->where('user_id', auth()->user()->id)
             ],
             'body' => 'required|min:500',
             'summary' => 'required|min:50|max:255',
