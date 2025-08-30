@@ -23,7 +23,7 @@ class StoreReviewRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'game' => 'required',
+            'game' => 'required|numeric',
             'platform' => [
                 'required',
                 'numeric',
