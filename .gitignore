@@ -21,3 +21,4 @@ yarn-error.log
 .DS_Store
 /public/dist
 /public/fonts-manifest.dev.json
+compose.override.yaml
