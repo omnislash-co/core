@@ -32,12 +32,13 @@ class GamesRelationManager extends RelationManager
                     ->searchable(),
                 TextColumn::make('pivot.relationType.name'),
             ])
+            ->inverseRelationship('parents')
             ->headerActions([
                 AttachAction::make()
                 ->schema(fn (AttachAction $action): array => [
                     $action->getRecordSelect()
                         ->relationship(
-                            'children', 
+                            'children',
                             'title',
                             modifyQueryUsing: fn (Builder $query, RelationManager $livewire) => $query
                                 ->whereNotIn('id', [
