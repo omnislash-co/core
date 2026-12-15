@@ -21,7 +21,7 @@ class Game extends Model implements CanVisit
      * @var array<int, string>
      */
     protected $fillable = [
-        'title', 'slug', 'description', 'icon', 'cover', 'initial_release_year', 'score', 'library_count', 'score_rank', 'popularity_rank'
+        'title', 'japanese_title', 'slug', 'description', 'icon', 'cover', 'initial_release_year', 'score', 'library_count', 'score_rank', 'popularity_rank'
     ];
 
     /**
@@ -135,7 +135,7 @@ class Game extends Model implements CanVisit
     }
 
     /**
-     * Determine if user has favorited this game. 
+     * Determine if user has favorited this game.
      * Note: Built-in Overtrue\LaravelFavorite methods don't work because auth()->user() returns a Waterhole User object
      */
     public function hasUserFavorited(): bool

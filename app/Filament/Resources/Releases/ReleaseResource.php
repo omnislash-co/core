@@ -43,9 +43,9 @@ class ReleaseResource extends Resource
                     ->required(),
                 Select::make('platform_id')
                     ->relationship(
-                        'platform', 
+                        'platform',
                         'name',
-                        fn(Builder $query, Get $get) => 
+                        fn(Builder $query, Get $get) =>
                             $query->join('game_platform', fn(JoinClause $join) =>
                                 $join->on('platforms.id', '=', 'game_platform.platform_id')
                                      ->where('game_platform.game_id', '=', (int) $get('game_id'))
@@ -60,7 +60,10 @@ class ReleaseResource extends Resource
                     ->relationship('dateType', 'name')
                     ->required(),
                 DatePicker::make('date'),
-                TextInput::make('alternate_title'),
+                TextInput::make('alternate_title')
+                    ->maxLength(255),
+                TextInput::make('japanese_title')
+                    ->maxLength(255),
             ]);
     }
 

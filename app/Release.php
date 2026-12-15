@@ -16,7 +16,7 @@ class Release extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'game_id', 'platform_id', 'region_id', 'date_type_id', 'date', 'alternate_title'
+        'game_id', 'platform_id', 'region_id', 'date_type_id', 'date', 'alternate_title', 'japanese_title'
     ];
 
     /**

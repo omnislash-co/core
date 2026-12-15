@@ -7,12 +7,19 @@
     @endif
     <section class="section">
         <div class="container">
-            
+
             <div class="with-sidebar">
                 <div class="stack gap-gutter">
                     <div class="stack gap-md hide-lg-up" @style(['margin-top: -150px' => $game->cover])>
                         <img class="game-icon" src="{{ Storage::url('games/icons/'.$game->icon) }}" alt="{{ $game->title }}">
-                        <h2>{{ $game->title }}</h2>
+
+                        <div class="stack">
+                            <h2>{{ $game->title }}</h2>
+                            @if($game->japanese_title)
+                                <div class="color-muted">{{ $game->japanese_title }}</div>
+                            @endif
+                        </div>
+
                         <div class="row gap-md">
                             @auth
                                 <a href="{{ route('library.index', $game->slug) }}" data-turbo-frame="modal" class="btn bg-accent btn--narrow">
@@ -25,13 +32,18 @@
                                     Add to Library
                                 </a>
                                 <a href="{{ route('waterhole.login') }}" class="btn bg-danger btn--narrow">
-                                    @icon('tabler-heart')    
+                                    @icon('tabler-heart')
                                 </a>
                             @endguest
                         </div>
                     </div>
 
-                    <h2 class="hide-md-down">{{ $game->title }}</h2>
+                    <div class="stack hide-md-down">
+                        <h2>{{ $game->title }}</h2>
+                        @if($game->japanese_title)
+                            <div class="color-muted">{{ $game->japanese_title }}</div>
+                        @endif
+                    </div>
 
                     {{-- MOBILE ONLY --}}
                     <div class="stack gap-xs hide-lg-up">
@@ -112,7 +124,7 @@
                                 <div class="alert bg-fill">
                                     <span class="alert__icon">@icon('tabler-square-rounded-arrow-right')</span>
                                     <p>
-                                        Series: 
+                                        Series:
                                         @foreach ($game->series as $series)
                                             <a href="{{ route('games.index', ['filter[series][]' => $series->name]) }}" class="weight-bold">{{ $series->name }}</a>@if (!$loop->last), @endif
                                         @endforeach
@@ -205,7 +217,7 @@
                                     Add to Library
                                 </a>
                                 <a href="{{ route('waterhole.login') }}" class="btn bg-danger btn--narrow">
-                                    @icon('tabler-heart')    
+                                    @icon('tabler-heart')
                                 </a>
                             @endguest
                         </div>
