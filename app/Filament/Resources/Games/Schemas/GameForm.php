@@ -22,7 +22,9 @@ class GameForm
                     ->live()
                     ->afterStateUpdated(fn (Set $set, ?string $state) => $set('slug', Str::slug($state))),
                 TextInput::make('slug')
-                    ->readOnly(),
+                    ->required()
+                    ->unique(ignoreRecord: true)
+                    ->maxLength(255),
                 TextInput::make('japanese_title')
                     ->maxLength(255),
                 TextInput::make('initial_release_year')
