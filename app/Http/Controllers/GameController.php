@@ -23,7 +23,10 @@ class GameController extends Controller
         $games = QueryBuilder::for(Game::class)
             ->with(['developers', 'genres'])
             ->allowedFilters(
-                AllowedFilter::partial('title'),
+                AllowedFilter::groupOr('search', [
+                    AllowedFilter::partial('title'),
+                    AllowedFilter::partial('japanese_title'),
+                ]),
                 AllowedFilter::exact('developers', 'developers.name'),
                 AllowedFilter::exact('platforms', 'platforms.name'),
                 AllowedFilter::exact('genres', 'genres.name'),
@@ -96,6 +99,6 @@ class GameController extends Controller
         $user->toggleFavorite($game);
         $message = $game->hasBeenFavoritedBy($user) ? "Added to favorites" : "Removed from favorites";
 
-        return redirect()->back()->with('success', $message);      
+        return redirect()->back()->with('success', $message);
     }
 }

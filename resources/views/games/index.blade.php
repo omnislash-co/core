@@ -1,10 +1,10 @@
 <x-layout title="Games">
-    
-    <div class="section container" 
-        data-controller="element filters" 
-        data-element-hidden-class="hidden" 
-        data-action="slim-select:after-change->filters#submit 
-            turbo:frame-render->filters#checkParams 
+
+    <div class="section container"
+        data-controller="element filters"
+        data-element-hidden-class="hidden"
+        data-action="slim-select:after-change->filters#submit
+            turbo:frame-render->filters#checkParams
             filters:has-filters->element#show"
         >
         <div class="stack gap-gutter">
@@ -15,7 +15,7 @@
                     <div class="row gap-sm">
                         <div class="input-container grow">
                             @icon('tabler-search', ['class' => 'no-pointer'])
-                            <input type="text" name="filter[title]" value="{{ request('filter.title') }}" placeholder="Search">
+                            <input type="text" name="filter[search]" value="{{ request('filter.search') }}" placeholder="Search (English or Japanese)">
                             <span>
                                 <button class="btn btn--icon btn--sm btn--transparent" type="submit">
                                     @icon('tabler-arrow-right')
@@ -33,7 +33,7 @@
                                 @icon('tabler-sort-descending')
                                 <ui-tooltip>Sort</ui-tooltip>
                             </button>
-                        
+
                             <ui-menu class="menu" hidden>
                             <button @class(['menu-item', 'is-active' => request('sort') == 'popular' ]) name="sort" value="popular" type="submit" role="menuitem">
                                 @icon('tabler-heart')
@@ -67,7 +67,7 @@
                                 <x-forms.slim-select-filters label="Genres" :options="$genres"/>
                                 <x-forms.slim-select-filters label="Platforms" :options="$platforms"/>
                                 <x-forms.slim-select-filters label="Series" :options="$series"/>
-                            </div>                    
+                            </div>
                         </blockquote>
                     </div>
 
@@ -89,7 +89,7 @@
                     <div class="alert bg-warning-soft">
                         No games found.
                     </div>
-                @endif                
+                @endif
             </div>
         </div>
     </div>
