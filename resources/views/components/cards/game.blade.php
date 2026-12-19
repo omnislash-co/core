@@ -1,6 +1,9 @@
 @props(['game'])
 
 <div class="card rotate-img-on-hover row align-start align-stretch overlay-container" style="max-height: 155px;">
+    @if ($game->japanese_title)
+        <ui-tooltip>{{ $game->japanese_title }}</ui-tooltip>
+    @endif
     <img class="card" src="{{ Storage::url('games/icons/'.$game->icon) }}" alt="{{ $game->title }}" width="155px" style="box-shadow: var(--shadow-md)">
     <div class="stack grow gap-xs p-md">
         <a href="{{ route('games.show', $game->slug) }}" class="h4 color-accent has-overlay">{{ $game->title }}</a>
