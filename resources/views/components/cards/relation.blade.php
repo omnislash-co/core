@@ -1,8 +1,15 @@
 @props(['game', 'type'])
 
 <div class="card rotate-img-on-hover row align-start align-stretch overlay-container" style="max-height: 100px;">
-    @if (Str::length($game->title) > 30)
-        <ui-tooltip>{{ $game->title }}</ui-tooltip>
+    @if (Str::length($game->title) > 30 || $game->japanese_title)
+        <ui-tooltip>
+            @if (Str::length($game->title) > 30)
+                {{ $game->title }}
+            @endif
+            @if ($game->japanese_title)
+                {{ $game->japanese_title }}
+            @endif
+        </ui-tooltip>
     @endif
     <img class="card" src="{{ Storage::url('games/icons/'.$game->icon) }}" alt="{{ $game->title }}" width="100px">
     <div class="stack grow gap-xs p-sm">
