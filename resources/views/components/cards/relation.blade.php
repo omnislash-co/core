@@ -6,6 +6,9 @@
             @if (Str::length($game->title) > 30)
                 {{ $game->title }}
             @endif
+            @if (Str::length($game->title) > 30 && $game->japanese_title)
+                <br>
+            @endif
             @if ($game->japanese_title)
                 {{ $game->japanese_title }}
             @endif
