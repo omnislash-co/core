@@ -29,7 +29,7 @@
                         <div class="color-accent" style="font-size: 4rem;">Omnislash!</div>
                     </div>
                     <div class="content">
-                        <blockquote>Discover, track, review, recommend and discuss JRPG video games.</blockquote>
+                        <blockquote>A save point for JRPG fans. Log your adventures, share insights, and join the party.</blockquote>
                     </div>
                 </div>
 
@@ -65,7 +65,7 @@
 
             <section class="stack gap-md">
                 <h2>Trending</h2>
-            
+
                 <div class="game-cards grid gap-md">
                     @foreach ($trending as $game)
                         <x-cards.game :$game />
@@ -88,7 +88,7 @@
             <section class="row wrap align-start align-stretch gap-gutter">
                 <div class="stack gap-md grow" style="flex-basis: 35ch">
                     <h2>Rankings</h2>
-                    
+
                     <div class="card p-md stack gap-md" data-controller="tabs" data-tabs-default-tab-value="popular" data-tabs-active-class="is-active" data-tabs-hidden-class="hidden">
                         <nav aria-label="ranked-tabs">
                             <ul class="tabs" role="list">
