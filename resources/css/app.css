@@ -7,7 +7,7 @@
     --palette-accent-h: 171;
     --palette-accent-s: 100%;
     --palette-accent-l: 41%;
-    
+
     --palette-success: var(--palette-accent);
     --palette-success-contrast: var(--palette-accent-contrast);
 
@@ -51,9 +51,17 @@
 
 /* MISC */
 .oswald-stencil {
-    font-family: var(--font-oswald-stencil); 
+    font-family: var(--font-oswald-stencil);
     text-transform: uppercase;
     line-height: var(--line-height-condensed);
+}
+
+.has-tooltip {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: help;
 }
 
 /* HEADER & FOOTER */
@@ -67,7 +75,7 @@
 
 /* GAME PAGE */
 .game-icon {
-    max-width: 150px; 
+    max-width: 150px;
     max-height:150px;
     background: var(--palette-surface);
     border-radius: var(--radius);
@@ -83,14 +91,14 @@
 
 @media (min-width: 40rem){
     .game-icon {
-        max-width: 200px; 
+        max-width: 200px;
         max-height: 200px;
     }
 }
 
 @media (min-width: 52rem){
     .game-icon {
-        max-width: var(--sidebar-width); 
+        max-width: var(--sidebar-width);
         max-height: var(--sidebar-width);
     }
 }
@@ -196,10 +204,10 @@
 
 /* FORMS */
 .search-bar-results {
-    position: absolute; 
+    position: absolute;
     background: var(--color-bg);
-    border-radius: var(--radius); 
-    margin-top: var(--control-height); 
+    border-radius: var(--radius);
+    margin-top: var(--control-height);
     box-shadow: var(--shadow-md);
     display: block;
     width: 100%;
@@ -207,8 +215,8 @@
 }
 
 .filters-menu {
-    position: absolute; 
-    margin-top: var(--space-xs); 
+    position: absolute;
+    margin-top: var(--space-xs);
     width: 100%;
     max-width: 100%;
     max-height: 30ch;
@@ -231,7 +239,7 @@
 }
 
 .hero__icons > div {
-    height: 125px; 
+    height: 125px;
     width: 92px;
     overflow: hidden;
 }

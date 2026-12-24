@@ -96,14 +96,19 @@
                                     <div class="{{ $badgeClass }}">{{ $release->region->acronym }}</div>
                                     <div class="row">
                                         @if ($release->alternate_title)
-                                        <div>
-                                            <button class="btn btn--sm btn--transparent">
-                                                @icon('tabler-info-circle')
-                                                <ui-tooltip>{{ $release->alternate_title }}</ui-tooltip>
-                                            </button>
-                                        </div>
+                                            <div class="has-tooltip">
+                                                <ui-tooltip>
+                                                    {{ $release->alternate_title }}
+                                                    @if ($release->japanese_title)
+                                                        <br>
+                                                        {{ $release->japanese_title }}
+                                                    @endif
+                                                </ui-tooltip>
+                                                {{ Carbon\Carbon::parse($release->date)->toFormattedDateString() }}
+                                            </div>
+                                        @else
+                                            <div>{{ Carbon\Carbon::parse($release->date)->toFormattedDateString() }}</div>
                                         @endif
-                                        <div>{{ Carbon\Carbon::parse($release->date)->toFormattedDateString() }}</div>
                                     </div>
                                 </div>
                             @endforeach
